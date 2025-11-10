@@ -1,0 +1,291 @@
+/* Simple reset and base */
+:root{
+  --bg: #ffffff;
+  --card: #f7f7f8;
+  --muted: #666;
+  --accent: #1f6feb;
+  --box-border: #e0e0e0;
+  --radius: 10px;
+  --max-width: 1000px;
+  --gap: 18px;
+  --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Header */
+.site-header{
+  width:100%;
+  max-width:var(--max-width); /* Match footer width */
+  margin:0 auto; /* Center header */
+  margin-bottom:18px;
+  background:var(--accent); /* Blue background */
+  padding:8px 0; /* Reduced padding */
+}
+.header-inner{
+  width:100%;
+  max-width:var(--max-width);
+  display:flex;
+  flex-direction:row; /* Align elements horizontally */
+  align-items:center; /* Vertically center elements */
+  gap:16px;
+  padding:8px 12px; /* Reduced padding */
+}
+.header-text{
+  display:flex;
+  flex-direction:column; /* Stack text elements vertically */
+  gap:6px; /* Reduced gap */
+}
+.name{
+  margin:0;
+  font-size:1.2rem; /* Reduced font size */
+  color:#fff; /* White text for contrast */
+}
+.subtitle{
+  margin:0;
+  color:#fff; /* White text for contrast */
+  font-size:0.85rem; /* Reduced font size */
+}
+.header-inner p{
+  color:#fff; /* White text for College of Computing text */
+  margin:0;
+}
+
+/* Photo and quick links (in header) */
+.photo-area{
+  margin-right:16px; /* Space after photo */
+}
+.photo-placeholder{
+  width:100px;
+  height:100px;
+  overflow:hidden;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.photo-placeholder img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+.quick-links{
+  margin-left:auto; /* Push navigation to the right */
+}
+.links-row{
+  display:flex;
+  gap:12px; /* Reduced gap */
+  justify-content:flex-end; /* Right-align quick links */
+}
+.links-row a{
+  text-decoration:none;
+  border:1px solid var(--box-border);
+  padding:8px 12px; /* Reduced padding */
+  border-radius:8px;
+  background:white;
+  color:#333;
+  font-weight:600;
+  border-right:1px solid var(--box-border); /* Vertical line between links */
+}
+.links-row a:last-child{
+  border-right:none; /* Remove border from last link */
+}
+.links-row a:hover{
+  transform:translateY(-2px);
+  transition:all .15s linear;
+}
+
+/* Container for content */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+}
+
+/* Card base */
+.card{
+  background:var(--card);
+  padding:18px;
+  border-radius:var(--radius);
+  border:1px solid var(--box-border);
+}
+
+/* Schools grid */
+.schools-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:16px;
+  margin-top:12px;
+}
+.school-box{
+  background:white;
+  border:1px solid var(--box-border);
+  padding:12px;
+  text-align:center;
+  border-radius:8px;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.01);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+}
+.school-box strong{font-size:0.95rem}
+.school-box span{color:var(--muted); font-size:0.9rem}
+h2 {
+	align:center;
+}
+
+/* Work and small card */
+.simple-list{
+  margin:8px 0 0 18px;
+}
+.work-card .work-content{
+  margin-top:8px;
+}
+.career-card .career-content{
+  margin-top:8px;
+}
+.muted{color:var(--muted)}
+
+/* Footer */
+.site-footer{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto; /* Center footer */
+  margin-top:18px;
+  text-align:center;
+  color:#fff; /* White text for contrast */
+  font-size:0.9rem;
+  background:var(--accent); /* Blue background */
+  padding:12px 0;
+}
+.site-footer a{
+  color:#fff; /* White text for GitHub link */
+  text-decoration:none;
+}
+.site-footer a:hover{
+  text-decoration:underline;
+}
+
+/* Responsive: medium screens */
+@media (max-width:900px){
+  .schools-grid{grid-template-columns:repeat(2,1fr)}
+  .header-inner{flex-wrap:wrap}
+  .quick-links{margin-left:0}
+}
+
+/* Responsive: small screens / mobile */
+@media (max-width:600px){
+  body{padding:12px}
+  .site-header{
+    max-width:100%; /* Full width on mobile */
+    margin:0;
+  }
+  .header-inner{
+    flex-direction:column; /* Stack vertically on mobile */
+    align-items:center; /* Center all elements */
+    padding:6px 8px; /* Reduced padding */
+  }
+  .header-text{
+    align-items:center; /* Center text elements */
+    width:100%; /* Full width for centering */
+  }
+  .photo-area{
+    margin:0 auto; /* Center photo */
+  }
+  .quick-links{
+    width:100%;
+    margin-left:0;
+  }
+  .links-row{
+    width:100%;
+    flex-direction:column; /* Stack links vertically */
+    align-items:center; /* Center links horizontally */
+    gap:8px; /* Adjusted gap for vertical stacking */
+  }
+  .links-row a{
+    width:100%; /* Full width for centered appearance */
+    text-align:center; /* Center text in each link */
+    border-right:none; /* Remove vertical separator */
+    box-sizing:border-box;
+  }
+  .container{
+    width:100%;
+    margin:0 auto;
+  }
+  .card{
+    width:100%;
+    margin:0 auto;
+  }
+  .schools-grid{
+    display:flex;
+    flex-direction:column; /* Stack school boxes vertically */
+    align-items:center; /* Center each box */
+    gap:12px;
+  }
+  .school-box{
+    width:100%; /* Full width for centering */
+    max-width:300px; /* Limit width for readability */
+  }
+  .simple-list{
+    display:flex;
+    flex-direction:column; /* Stack list items vertically */
+    align-items:center; /* Center list items */
+    width:100%;
+    margin:8px 0; /* Adjust margin */
+    padding:0;
+  }
+  .simple-list li{
+    text-align:center; /* Center text in list items */
+    width:100%;
+    list-style:none; /* Remove bullets for cleaner centering */
+  }
+  .work-content, .career-content{
+    display:flex;
+    flex-direction:column; /* Stack paragraphs vertically */
+    align-items:center; /* Center paragraphs */
+    width:100%;
+  }
+  .work-content p, .career-content p{
+    text-align:center; /* Center text in paragraphs */
+    width:100%;
+    max-width:300px; /* Limit width for readability */
+    margin:4px 0; /* Adjust spacing */
+  }
+  .site-footer{
+    max-width:100%; /* Full width on mobile */
+    margin:0;
+    display:flex;
+    flex-direction:column; /* Stack paragraphs vertically */
+    align-items:center; /* Center paragraphs */
+    padding:8px 0;
+  }
+  .site-footer p{
+    width:100%;
+    max-width:300px; /* Limit width for readability */
+    margin:4px 0; /* Adjust spacing */
+  }
+  .schools-grid{grid-template-columns:1fr}
+  .photo-placeholder{width:70px; height:86px}
+  .name{font-size:1.1rem} /* Reduced font size */
+  .subtitle{font-size:0.8rem} /* Reduced font size */
+}
